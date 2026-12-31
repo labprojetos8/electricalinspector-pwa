@@ -23,6 +23,8 @@ jobs:
           mkdir site
           unzip -q wwwroot-release.zip -d site
           sed -i 's#<base href="/" />#<base href="/electricalinspector-pwa/" />#' site/index.html
+          INDEX_HASH=$(openssl dgst -sha256 -binary site/index.html | base64 -w 0)
+          perl -0pi -e "s#\"hash\": \"[^\"]+\",(\\s*\"url\": \"index\\.html\")#\"hash\": \"sha256-${INDEX_HASH}\",\$1#" site/service-worker-assets.js
           cp site/index.html site/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
