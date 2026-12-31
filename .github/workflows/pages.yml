@@ -23,6 +23,7 @@ jobs:
           mkdir site
           unzip -q wwwroot-release.zip -d site
           sed -i 's#<base href="/" />#<base href="/electricalinspector-pwa/" />#' site/index.html
+          cp site/index.html site/404.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
